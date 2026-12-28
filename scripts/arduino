@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+cli="/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli"
+if [[ ! -x "$cli" ]]; then cli=arduino-cli; fi
+board=arduino:renesas_uno:unor4wifi
+case "${1:-}" in
+  ports) "$cli" board list ;;
+  build) "$cli" compile --fqbn "$board" --build-path "$PWD/.build/start" firmware/00_start ;;
+  monitor) "$cli" monitor -p "${2:?Podaj port USB}" --config baudrate=115200 ;;
+  *) echo "Użycie: ./scripts/arduino ports | build | monitor PORT"; exit 2 ;;
+esac

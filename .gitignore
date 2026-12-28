@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+.env
+*.asv
+*.m~
+*.log
+firmware/**/arduino_secrets.h
+datasets/raw/*
+!datasets/raw/.gitkeep
