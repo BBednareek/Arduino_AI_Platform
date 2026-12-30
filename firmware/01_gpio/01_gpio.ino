@@ -1,40 +1,20 @@
-#include "config_check.h"
+#include "src/BlinkChannel/BlinkChannel.h"
+#include "src/Tests/config_check.h"
 
-static void singleDiodeWorking(const pin_size_t pinNumber) {
-    digitalWrite(pinNumber, HIGH);
-    delay(DELAY_DURATION_MS);
-    digitalWrite(pinNumber, LOW);
-}
-
-static void allDiodesWorking() {
-    digitalWrite(RED_DIODE, HIGH);
-    digitalWrite(GREEN_DIODE, HIGH);
-    digitalWrite(YELLOW_DIODE, HIGH);
-
-    delay(DELAY_DURATION_MS);
-}
-
-static void noneDiodeWorking() {
-    digitalWrite(RED_DIODE, LOW);
-    digitalWrite(GREEN_DIODE, LOW);
-    digitalWrite(YELLOW_DIODE, LOW);
-    delay(DELAY_DURATION_MS);
-}
+static auto redDiode = BlinkChannel(RED_DIODE, RED_HALF_PERIOD_TICKS);
+static auto greenDiode = BlinkChannel(GREEN_DIODE, GREEN_HALF_PERIOD_TICKS);
+static auto yellowDiode = BlinkChannel(YELLOW_DIODE, YELLOW_HALF_PERIOD_TICKS);
 
 void setup() {
-    pinMode(YELLOW_DIODE, OUTPUT);
-    pinMode(GREEN_DIODE, OUTPUT);
-    pinMode(RED_DIODE, OUTPUT);
-
-    digitalWrite(YELLOW_DIODE, LOW);
-    digitalWrite(GREEN_DIODE, LOW);
-    digitalWrite(RED_DIODE, LOW);
+    redDiode.begin();
+    yellowDiode.begin();
+    greenDiode.begin();
 }
 
 void loop() {
-    singleDiodeWorking(RED_DIODE);
-    singleDiodeWorking(YELLOW_DIODE);
-    singleDiodeWorking(GREEN_DIODE);
-    allDiodesWorking();
-    noneDiodeWorking();
+    delay(TICK_DURATION_MS);
+
+    redDiode.onTick();
+    yellowDiode.onTick();
+    greenDiode.onTick();
 }

@@ -1,28 +1,37 @@
 # Arduino AI Operating Platform
 
-Stanowisko do nauki Embedded C++, pomiarów, przetwarzania sygnałów i TinyML na Macu z UNO R4 WiFi. Zacznij od [lekcji 00](docs/etap-00.md). Pełny [plan PDF](../Arduino-AI-Platform.pdf) leży obok projektu.
+Projekt edukacyjny na UNO R4 WiFi. Autor sam pisze firmware w C++, a Codex pomaga projektować obiekty, sprawdzać kod i interpretować pomiary. Docelowo urządzenie ma rejestrować sygnały, sterować silnikiem i rozpoznawać gesty lokalnie. MATLAB na Macu posłuży do weryfikacji wyników i trenowania modeli.
 
-## Uruchomienie
+**Aktualny etap 1.2** • Trzy niezależnie migające diody. Zacznij od [stanu prac i testów](PROGRESS.md). Wersja robocza zawiera rozpoczęty moduł czasu.
 
-Otwórz Terminal w katalogu zawierającym ten plik. Wpisz kolejno:
+| Dokument | Kiedy go otworzyć |
+|---|---|
+| [Kontekst](CONTEXT.md) | Pierwsza rozmowa w nowym czacie |
+| [Zasady współpracy](AGENTS.md) | Przed przeglądem lub zmianami |
+| [Plan 00–16](ROADMAP.md) | Cele, wymagania, eksperymenty i listy zadań |
+| [Architektura i OOP](docs/architecture.md) | Projektowanie interfejsów, czasu życia i testów |
+| [Sprzęt](docs/hardware.md) | Piny, części i ograniczenia stanowiska |
+| [Historia przeglądów](docs/code-reviews/README.md) | Ustalenia, wyniki i otwarte uwagi |
+| [Konfiguracja Maca](docs/etap-00.md) | Ponowna konfiguracja stanowiska |
+
+## Praca lokalna
+
+Otwórz katalog repozytorium w CLion. Wybierz szkic w firmware/01_gpio i użyj narzędzia Compile. W Terminalu z katalogu projektu odpowiednikiem jest
 
 ```bash
 ./scripts/arduino ports
-./scripts/arduino build
-git status --short --branch
+"/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli" compile --fqbn arduino:renesas_uno:unor4wifi firmware/01_gpio
 ```
 
-Pierwsze polecenie wyszukuje płytkę, drugie kompiluje etap 00 bez wgrywania. Skrypt korzysta z Arduino CLI dostarczanego z Arduino IDE na Macu lub z CLI w PATH. Wynik kompilacji trafia do .build/. Nie potrzeba PlatformIO, Pythona ani pakietu Arduino dla MATLAB-a, aby zacząć.
+Polecenia nie wgrywają programu. `./scripts/arduino build` kompiluje wyłącznie 00_start. Sprawdź port ponownie przed Upload. Monitor szeregowy i MATLAB nie powinny jednocześnie zajmować tego samego portu.
 
-## Katalogi
+## Mapa repozytorium
 
-- firmware/ — osobne szkice 00–06 i platform/ na późniejszą integrację.
-- matlab/ — etap00.m, akwizycja, analiza, filtry, FFT, uczenie maszynowe i panel.
-- hardware/ — części, schematy i [przypisania pinów](hardware/pinout/00.md).
-- datasets/ — surowe pomiary lokalnie w raw/, przetworzone w processed/.
-- tests/ — testy modułów. experiments/ — protokoły i wyniki. docs/ — lekcje.
-- scripts/ — narzędzia terminalowe. AGENTS.md — zasady współpracy z Codexem.
+- `firmware/` mieści szkice etapów i katalog platform/ do późniejszej integracji.
+- `hardware/` zawiera miejsce na schematy, listy części i [mapę etapu 00](hardware/pinout/00.md).
+- `matlab/` obejmuje [pierwszą próbę](matlab/etap00.m), analizę, filtry, FFT, ML i dashboard.
+- `datasets/raw/` służy do lokalnego przechowywania pomiarów, `datasets/processed/` do wyników obróbki.
+- `tests/` i `experiments/` służą do testów i protokołów. [Pierwszy protokół](experiments/00.md) zawiera wyniki etapu 00.
+- `scripts/` zawiera narzędzia CLI i obsługę indeksu CLion.
 
-Do pracy z Codexem otwórz folder Arduino-AI-Platform jako projekt. Przykładowe polecenie: „Przeprowadź mnie przez etap 00. Zacznij od setup() i loop(). Sprawdź moją odpowiedź, zanim pokażesz rozwiązanie ćwiczenia”.
-
-Po każdej lekcji obejrzyj zmiany przez `git diff`, dodaj wybrane pliki przez `git add` i zapisz lokalny punkt kontrolny przez `git commit -m "Opis ćwiczenia"`. Repozytorium jest lokalne.
+Przed zapisaniem zmian sprawdź osobno `git diff` i `git diff --cached`. Projekt ma skonfigurowaną gałąź śledzoną origin/main.
