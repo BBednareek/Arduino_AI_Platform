@@ -3,6 +3,8 @@
 
 #include <cstddef>
 #include <array>
+
+#include "../Constants/constants.h"
 #include "Entity/Measurement.h"
 
 class MeasurementRecorder {
@@ -14,7 +16,7 @@ public:
     [[nodiscard]] const Measurement* get(std::size_t index) const noexcept;
 
     [[nodiscard]] std::size_t size() const noexcept;
-    [[nodiscard]] std::size_t capacity() const noexcept;
+    [[nodiscard]] static std::size_t capacity() noexcept;
 
     [[nodiscard]] bool push_back(const Measurement& measurement) noexcept;
     [[nodiscard]] bool full() const noexcept;
@@ -23,7 +25,7 @@ public:
     void clear();
 
 private:
-    static constexpr std::size_t CAPACITY_ = 1000;
+    static constexpr std::size_t CAPACITY_ = bufferCapacity;
     std::array<Measurement, CAPACITY_> buffer_ = {};
     std::size_t count_ = 0;
     bool overflow_ = false;

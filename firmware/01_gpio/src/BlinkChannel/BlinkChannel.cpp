@@ -9,6 +9,8 @@ void BlinkChannel::begin() {
     digitalWrite(pinNumber_, LOW);
 }
 
+pin_size_t BlinkChannel::pinNumber() const noexcept { return pinNumber_; }
+
 void BlinkChannel::onTick() {
     elapsedTicks_++;
 

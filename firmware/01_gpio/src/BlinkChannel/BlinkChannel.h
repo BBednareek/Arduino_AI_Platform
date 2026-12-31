@@ -8,6 +8,8 @@ public:
     BlinkChannel(pin_size_t pinNumber, uint8_t halfPeriodTicks);
     BlinkChannel& operator=(const BlinkChannel&) = delete;
 
+    [[nodiscard]] pin_size_t pinNumber() const noexcept;
+
     void begin();
     void onTick();
     [[nodiscard]] bool isOn() const;
