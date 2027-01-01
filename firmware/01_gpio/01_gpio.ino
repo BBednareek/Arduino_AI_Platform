@@ -105,12 +105,17 @@ static void updateExperiment(MeasurementRecorder &measurementRecorder, Experimen
 
             break;
         }
+        case ExperimentState::WAITING_FOR_START:
+            if (digitalRead(BUTTON) == LOW)
+                state = ExperimentState::RECORDING;
+            break;
     }
 }
 
 void setup() {
     Serial.begin(115200);
 
+    pinMode(BUTTON, INPUT_PULLUP);
     redDiode.begin();
     yellowDiode.begin();
     greenDiode.begin();
@@ -118,7 +123,7 @@ void setup() {
 
 void loop() {
     static auto measurementRecorder = MeasurementRecorder();
-    static auto state = ExperimentState::RECORDING;
+    static auto state = ExperimentState::WAITING_FOR_START;
 
     updateExperiment(measurementRecorder, state);
 }

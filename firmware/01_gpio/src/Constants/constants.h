@@ -6,6 +6,7 @@ constexpr unsigned long MIN_DELAY_MS      = 10;
 constexpr unsigned long MAX_DELAY_MS      = 10000;
 constexpr unsigned long DELAY_DURATION_MS = 1000;
 
+constexpr pin_size_t BUTTON        = 7;
 constexpr pin_size_t YELLOW_DIODE  = 8;
 constexpr pin_size_t GREEN_DIODE   = 12;
 constexpr pin_size_t RED_DIODE     = 13;

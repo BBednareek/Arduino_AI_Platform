@@ -7,7 +7,8 @@ enum class ExperimentState: std::uint8_t {
     RECORDING,
     WAITING_FOR_HOST,
     TRANSMITTING,
-    FINISHED
+    FINISHED,
+    WAITING_FOR_START
 };
 
 #endif //ARDUINO_AI_PLATFORM_EXPERIMENTSTATE_H
