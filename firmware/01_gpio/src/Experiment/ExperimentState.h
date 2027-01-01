@@ -1,0 +1,13 @@
+#ifndef ARDUINO_AI_PLATFORM_EXPERIMENTSTATE_H
+#define ARDUINO_AI_PLATFORM_EXPERIMENTSTATE_H
+
+#include <cstdint>
+
+enum class ExperimentState: std::uint8_t {
+    RECORDING,
+    WAITING_FOR_HOST,
+    TRANSMITTING,
+    FINISHED
+};
+
+#endif //ARDUINO_AI_PLATFORM_EXPERIMENTSTATE_H

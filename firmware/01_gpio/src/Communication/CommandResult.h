@@ -1,0 +1,13 @@
+#ifndef ARDUINO_AI_PLATFORM_COMMANDRESULT_H
+#define ARDUINO_AI_PLATFORM_COMMANDRESULT_H
+
+#include <cstdint>
+
+enum class CommandResult : std::uint8_t {
+    INCOMPLETE,
+    READ,
+    INVALID,
+    BUFFER_OVERFLOW
+};
+
+#endif //ARDUINO_AI_PLATFORM_COMMANDRESULT_H
